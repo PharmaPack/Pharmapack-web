@@ -79,11 +79,11 @@ export default function WhoWeAreSection() {
               {/* The years stat is date-based too (see the note above). */}
               <div
                 suppressHydrationWarning
-                className="text-3xl sm:text-4xl lg:text-5xl font-light text-brand-black mb-3 lg:mb-4"
+                className="text-4xl sm:text-5xl lg:text-6xl font-extralight tracking-tight text-brand-black mb-3"
               >
                 {stat.number}
               </div>
-              <div className="text-sm sm:text-base font-medium text-brand-gray tracking-wider uppercase leading-tight">
+              <div className="text-xs sm:text-sm font-medium uppercase tracking-wider leading-snug text-brand-gray">
                 {stat.label}
               </div>
             </motion.div>

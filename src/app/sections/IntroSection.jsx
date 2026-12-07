@@ -39,11 +39,11 @@ function Metric({ value, format, label }) {
           HTML right after New Year until the next deploy. */}
       <div
         suppressHydrationWarning
-        className="mb-2 text-4xl font-extralight text-brand-black"
+        className="text-4xl sm:text-5xl lg:text-6xl font-extralight tracking-tight text-brand-black mb-3"
       >
         {formatValue(count)}
       </div>
-      <div className="text-sm font-medium uppercase tracking-wider text-brand-gray">
+      <div className="text-xs sm:text-sm font-medium uppercase tracking-wider leading-snug text-brand-gray">
         {label}
       </div>
     </div>
