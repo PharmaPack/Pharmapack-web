@@ -1,33 +1,25 @@
 import {
   Award,
-  Shield,
-  Users,
-  Globe,
-  Truck,
-  Store,
-  MapPin,
   Building2,
-  TrendingUp,
-  Target,
   FileCheck,
-  Award as AwardCert,
+  Globe,
+  Shield,
   ShieldCheck,
+  Store,
+  Truck,
+  Users,
 } from "lucide-react";
+import { FOUNDED_YEAR, yearsSinceFounded } from "./company";
 
 export const whoWeAreContent = {
-  headerLabel: "About Us",
-  headline: "Who Are We",
-  headlineHighlight: "We Are",
-  descriptionTitle: "Transforming Ideas into Market Success",
-  descriptionTitleHighlight: "Market Success",
   descriptionParagraphs: [
-    "Established in 2003 in the 1st Industrial Zone, 6th of October City, Giza, Egypt, Pharmapack Pharmaceutical Industries has been a trusted leader in toll manufacturing and private label solutions for over 22 years, specializing in pharmaceutical, cosmeceutical, and healthcare product development.",
-    "We partner with over <strong>100 leading brands</strong> across the Middle East, Africa, and beyond, transforming innovative concepts into market-ready products through our expertise in R&D, formulation, manufacturing, and packaging.",
-    "Our <strong>100% GMP-compliant production lines</strong> and certifications (ISO 9001:2015, ISO 14001:2015, ISO 13485:2016, GMP, CE) ensure we deliver safe, effective, and high-quality products to global markets. With two manufacturing facilities covering a total of 10,800 m² and 9 production lines, we aim to expand to over 12 lines by 2027.",
+    `Established in ${FOUNDED_YEAR} in the First Industrial Zone, 6th of October City, Giza, Egypt, Pharmapack Pharmaceutical Industries has provided toll manufacturing and private label services for over ${yearsSinceFounded()} years, specializing in pharmaceutical, cosmeceutical, and healthcare product development.`,
+    "We partner with over <strong>100 brands</strong> across the Middle East, Africa, and beyond, turning their product ideas into market-ready goods through our expertise in R&D, formulation, manufacturing, and packaging.",
+    "Our <strong>100% GMP-compliant production lines</strong> and certifications (ISO 9001:2015, ISO 14001:2015, ISO 13485:2016, GMP, CE) ensure we deliver safe, effective, and high-quality products to global markets. With two manufacturing facilities covering a total of 10,800 square meters and 9 production lines, we aim to expand to over 12 lines by 2027.",
   ],
   stats: [
     {
-      number: "22+",
+      number: `${yearsSinceFounded()}+`,
       label: "Years of Experience",
     },
     {
@@ -40,49 +32,44 @@ export const whoWeAreContent = {
     },
     {
       number: "20M+",
-      label: "Wipes Produced Annually",
+      label: "Wipes per Year",
     },
     {
       number: "5M+",
-      label: "Hydrogel Patches Annually",
+      label: "Patches & Masks per Year",
     },
     {
       number: "35M+",
-      label: "Sachets of Purified Water Annually",
+      label: "Purified Water Sachets per Year",
     },
   ],
   coreValues: [
     {
-      id: 1,
       title: "Innovation",
       description:
-        "Pioneering over 3,000 unique formulations to create market-leading products",
-      icon: "Award",
+        "Developing over 3,000 unique formulations for our partners' products",
+      icon: Award,
     },
     {
-      id: 2,
       title: "Quality",
       description:
-        "Ensuring pharmaceutical-grade excellence with 100% GMP-compliant production",
-      icon: "Shield",
+        "Meeting pharmaceutical-grade standards with 100% GMP-compliant production",
+      icon: Shield,
     },
     {
-      id: 3,
       title: "Partnership",
       description:
         "Building trusted relationships with over 100 brands through collaboration",
-      icon: "Users",
+      icon: Users,
     },
     {
-      id: 4,
       title: "Global Reach",
       description:
         "Supplying high-quality products to more than 10 countries worldwide",
-      icon: "Globe",
+      icon: Globe,
     },
   ],
 
-  // Distribution Channels Section Data
   distributionChannels: [
     {
       name: "Ibnsina Pharma",
@@ -101,30 +88,20 @@ export const whoWeAreContent = {
     {
       name: "Local Store Networks",
       description:
-        "Extensive retail presence through local pharmacies and stores across Delta, Alexandria, and Upper Egypt regions.",
+        "Extensive retail presence through local pharmacies and stores across the Delta, Alexandria, and Upper Egypt regions.",
       icon: Store,
       regions: ["Delta", "Alexandria", "Upper Egypt", "Local Markets"],
     },
   ],
 
-  // Young Giant Section Data
-  youngGiant: {
-    paragraphs: [
-      "Though Pharmapack Pharmaceutical Industries is recently formed in its current structure, it stands as a testament to rapid growth and strategic vision in the pharmaceutical sector.",
-      "Our company is strategically affiliated with established industry leaders, leveraging decades of collective experience and market expertise to accelerate our development and establish professional excellence in pharmaceutical manufacturing.",
-      "This unique positioning allows us to combine the agility of a modern enterprise with the wisdom and stability of seasoned industry partnerships, creating a powerful foundation for sustainable growth and innovation.",
-    ],
-  },
-
-  // Certificates Section Data
   certificates: {
-    description:
-      "Our commitment to excellence is validated through internationally recognized quality certifications, positioning us as a leading pharmaceutical manufacturer in the region.",
+    subtitle:
+      "Our quality, environmental and medical device management systems are certified to international standards. Each certificate is available to view below.",
     certifications: [
       {
         name: "ISO 9001:2015",
         description:
-          "International standard for Quality Management Systems, ensuring consistent product quality and customer satisfaction through systematic approach to quality control.",
+          "International standard for Quality Management Systems, ensuring consistent product quality and customer satisfaction through a systematic approach to quality control.",
         icon: FileCheck,
         year: "2015",
         file: "/PHARMAPACK PHARMACEUTICAL INDUSTRIES_9001.pdf",
@@ -149,7 +126,7 @@ export const whoWeAreContent = {
         name: "GMP Certification",
         description:
           "Good Manufacturing Practice certification ensuring pharmaceutical products are consistently produced and controlled according to quality standards.",
-        icon: AwardCert,
+        icon: Award,
         year: "Current",
         file: "/PHARMAPACK PHARMACEUTICAL INDUSTRIES_GMP.pdf",
       },
@@ -157,27 +134,10 @@ export const whoWeAreContent = {
         name: "CE Marking",
         description:
           "Demonstrates compliance with EU safety, health, and environmental protection standards, allowing our products to be marketed in the European Economic Area.",
-        icon: AwardCert,
+        icon: Award,
         year: "2024",
         file: "/CE 24.pdf",
       },
     ],
   },
-};
-
-// Map icon names to components
-export const iconMap = {
-  Award,
-  Shield,
-  Users,
-  Globe,
-  Truck,
-  Store,
-  MapPin,
-  Building2,
-  TrendingUp,
-  Target,
-  FileCheck,
-  AwardCert,
-  ShieldCheck,
 };

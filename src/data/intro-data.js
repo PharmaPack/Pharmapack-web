@@ -1,43 +1,45 @@
-import { Globe, Award, Users } from "lucide-react";
+import { ShieldCheck, Users } from "lucide-react";
+import { yearsSinceFounded } from "./company";
 
 export const introContent = {
-  headerLabel: "Global Excellence",
-  headline: "Pharmaceutical",
-  headlineHighlight: "Leadership",
-  subtitle: "Delivering world-class manufacturing solutions",
+  label: "Who We Are",
+  title: "From Idea",
+  highlight: "to Shelf",
+  subtitle:
+    "We formulate, manufacture and package healthcare and personal care products under your brand or ours.",
   description:
-    "Pharmapack is a trusted partner in toll manufacturing and private label solutions, transforming innovative ideas into market-ready pharmaceutical products with precision and expertise.",
-  ctaPrimary: {
-    text: "Partner With Us",
-    website: "https://example.com/partner",
-  },
-  ctaSecondary: {
-    text: "Explore Services",
-    website: "https://example.com/services",
-  },
+    "For over two decades, Pharmapack has helped brands take products from first formula to finished, registered goods, with R&D, regulatory support and GMP-certified production under one roof.",
+  ctaPrimary: "Start Your Project",
+  ctaSecondary: "Explore Services",
+  // format: "plus" shows 23+, "millions" shows 5M+, "percent" shows 99.9%.
   metrics: [
-    { value: 20, label: "Years of Experience" },
-    { value: 5000000, label: "patches / masks produced per year" },
-    { value: 20000000, label: "wipes manufactured annually." },
-    { value: 99.9, label: "Quality Assurance" },
+    {
+      value: yearsSinceFounded(),
+      format: "plus",
+      label: "Years of Experience",
+    },
+    {
+      value: 5000000,
+      format: "millions",
+      label: "Patches & Masks per Year",
+    },
+    {
+      value: 20000000,
+      format: "millions",
+      label: "Wipes per Year",
+    },
+    { value: 10, format: "plus", label: "Countries Served" },
   ],
   achievements: [
     {
-      title: "Global Leader",
-      subtitle: "Recognized for manufacturing excellence",
-      icon: "Award",
+      title: "GMP Certified",
+      subtitle: "ISO 9001, 14001 and 13485",
+      icon: ShieldCheck,
     },
     {
-      title: "Trusted Partner",
-      subtitle: "Serving top-tier brands worldwide",
-      icon: "Users",
+      title: "100+ Brands",
+      subtitle: "Across the Middle East and Africa",
+      icon: Users,
     },
   ],
-};
-
-// Map icon names to components
-export const iconMap = {
-  Globe,
-  Award,
-  Users,
 };

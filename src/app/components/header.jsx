@@ -1,170 +1,204 @@
 "use client";
-import * as React from "react";
-import Image from "next/image";
-import {
-  NavigationMenu,
-  NavigationMenuList,
-  NavigationMenuItem,
-} from "@/components/ui/navigation-menu";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { getImageProps } from "next/image";
 import { usePathname } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { EASE } from "@/lib/motion";
 
 const NAV_ITEMS = [
   { name: "About Us", href: "/about" },
-  { name: "Contact Us", href: "/contact" },
   { name: "Products", href: "/products" },
+  { name: "Contact Us", href: "/contact" },
 ];
 
-export function Header() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
-  const [clientPathname, setClientPathname] = React.useState("");
-  const pathname = usePathname();
+// The official horizontal logo is too wide for small screens, so below `lg`
+// the header shows the compact version (mark + name). <picture> makes the
+// browser download only the one it shows.
+const logoAlt = "Pharmapack Pharmaceutical Industries";
+const {
+  props: { srcSet: fullLogoSrcSet },
+} = getImageProps({
+  src: "/logos/pharmapack-logo.png",
+  alt: logoAlt,
+  width: 2397,
+  height: 180,
+  sizes: "480px",
+  priority: true,
+});
+const { props: compactLogoProps } = getImageProps({
+  src: "/logos/pharmapack-logo-compact.png",
+  alt: logoAlt,
+  width: 951,
+  height: 180,
+  sizes: "212px",
+  priority: true,
+});
 
-  const toggleMobileMenu = React.useCallback(() => {
-    setIsMobileMenuOpen((prev) => !prev);
+const isActive = (href, pathname) =>
+  pathname === href || pathname.startsWith(`${href}/`);
+
+const linkClass = (active, onDark) =>
+  `rounded-lg border-2 font-medium transition-colors duration-300 ${
+    active
+      ? "border-brand-red/30 bg-brand-red/10 text-brand-red"
+      : onDark
+        ? "border-transparent text-white hover:border-white/30 hover:bg-white/10"
+        : "border-transparent text-brand-gray hover:border-brand-red/20 hover:bg-brand-red/10 hover:text-brand-red"
+  }`;
+
+export function Header() {
+  const pathname = usePathname();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // The header is transparent at the top of the page and turns white once the
+  // page scrolls. Over the home page's dark hero video, links turn white.
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  React.useEffect(() => {
-    setClientPathname(pathname || "");
-    setIsMobileMenuOpen(false);
-  }, [pathname]);
+  // Close the mobile menu after navigating.
+  useEffect(() => setIsMenuOpen(false), [pathname]);
 
-  React.useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (isMobileMenuOpen && !event.target.closest(".mobile-menu")) {
-        setIsMobileMenuOpen(false);
-      }
+  // While the mobile menu is open: lock page scroll, make the page behind it
+  // unreachable by keyboard and screen readers, and close it on Escape.
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const behind = [
+      document.getElementById("main"),
+      document.querySelector("footer"),
+    ];
+    const onKey = (e) => e.key === "Escape" && setIsMenuOpen(false);
+
+    document.body.style.overflow = "hidden";
+    behind.forEach((el) => el && (el.inert = true));
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      behind.forEach((el) => el && (el.inert = false));
+      document.removeEventListener("keydown", onKey);
     };
+  }, [isMenuOpen]);
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isMobileMenuOpen]);
+  const onDark = pathname === "/" && !isScrolled && !isMenuOpen;
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-transparent supports-[backdrop-filter]:bg-[var(--color-background)/60] shadow-sm pointer-events-none">
-      <div className="flex items-center justify-between p-6 pointer-events-auto">
-        <Link
-          href="/"
-          className="flex items-center"
-          onClick={(e) => {
-            if (pathname === "/") {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }
-          }}
-        >
-          <Image
-            src="/logos/logo.png"
-            alt="pharmapack Logo"
-            width={602}
-            height={181}
-            className="h-14 w-auto object-contain"
-          />
-        </Link>
-
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center justify-end flex-1">
-          <NavigationMenu>
-            <NavigationMenuList className="gap-3">
-              {NAV_ITEMS.map((item) => (
-                <NavigationMenuItem key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      "px-4 py-2 text-sm rounded-lg font-medium text-[var(--color-brand-gray)] hover:text-[var(--color-brand-red)] hover:bg-[var(--color-brand-red)/10] border-2 border-transparent hover:border-[var(--color-brand-red)/20] transition-all duration-300",
-                      pathname === item.href &&
-                        "text-[var(--color-brand-red)] font-semibold bg-[var(--color-brand-red)/10] border-[var(--color-brand-red)/30]",
-                    )}
-                  >
-                    {item.name}
-                  </Link>
-                </NavigationMenuItem>
-              ))}
-            </NavigationMenuList>
-          </NavigationMenu>
-        </div>
-
-        {/* Mobile Menu Button */}
-        <div className="md:hidden flex items-center">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="z-50 ml-auto text-[var(--color-brand-gray)] hover:bg-[var(--color-brand-red)/10] hover:text-[var(--color-brand-red)] transition-all duration-300 border-2 border-transparent hover:border-[var(--color-brand-red)/20] rounded-lg"
-            onClick={toggleMobileMenu}
-            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-          >
-            <motion.div
-              animate={{ rotate: isMobileMenuOpen ? 180 : 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-            >
-              {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-            </motion.div>
-          </Button>
-        </div>
-
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <MobileMenu onClose={toggleMobileMenu} pathname={clientPathname} />
-          )}
-        </AnimatePresence>
-      </div>
-    </header>
-  );
-}
-
-function MobileMenu({ onClose, pathname }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: -20, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -20, scale: 0.95 }}
-      transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-      className="mobile-menu fixed top-0 left-0 w-full h-screen bg-white flex flex-col items-center justify-center z-50 text-[var(--color-brand-gray)]"
-    >
-      <Button
-        variant="ghost"
-        size="icon"
-        onClick={onClose}
-        aria-label="Close menu"
-        className="absolute top-5 right-4 z-50 text-[var(--color-brand-gray)] hover:bg-[var(--color-brand-red)/10] hover:text-[var(--color-brand-red)] border-2 border-transparent hover:border-[var(--color-brand-red)/20] rounded-lg"
+    <>
+      <header
+        className={`fixed top-0 left-0 z-50 w-full transition-[background-color,box-shadow] duration-300 ${
+          isScrolled ? "bg-white shadow-sm" : "bg-transparent"
+        }`}
       >
-        <motion.div animate={{ rotate: 180 }} transition={{ duration: 0.3 }}>
-          <X size={28} />
-        </motion.div>
-      </Button>
-
-      <nav className="flex flex-col items-center space-y-6 w-full max-w-sm px-8">
-        {NAV_ITEMS.map((item, index) => (
-          <motion.div
-            key={item.href}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 + 0.2 }}
-            className="w-full text-center"
+        <div
+          className={`flex items-center justify-between px-6 transition-[padding] duration-300 ${
+            isScrolled ? "py-3" : "py-5"
+          }`}
+        >
+          <Link
+            href="/"
+            onClick={(e) => {
+              if (pathname === "/") {
+                e.preventDefault();
+                window.scrollTo({ top: 0 });
+              }
+            }}
           >
-            <Link
-              href={item.href}
-              onClick={onClose}
-              className={cn(
-                "w-full inline-block py-4 px-6 text-lg font-medium rounded-xl border-2 border-transparent text-[var(--color-brand-gray)] hover:text-[var(--color-brand-red)] hover:bg-[var(--color-brand-red)/10] hover:border-[var(--color-brand-red)/20] transition-all duration-300",
-                pathname === item.href &&
-                  "text-[var(--color-brand-red)] font-semibold bg-[var(--color-brand-red)/10] border-[var(--color-brand-red)/30]",
-              )}
-            >
-              {item.name}
-            </Link>
-          </motion.div>
-        ))}
-      </nav>
+            <picture>
+              <source
+                media="(min-width: 1024px)"
+                srcSet={fullLogoSrcSet}
+                sizes="480px"
+              />
+              <img
+                {...compactLogoProps}
+                alt={logoAlt}
+                className="h-10 w-auto aspect-[951/180] lg:h-9 lg:aspect-[2397/180]"
+              />
+            </picture>
+          </Link>
 
-      {/* Background blur circles */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-background)] via-[var(--color-brand-gray)/50] to-[var(--color-brand-red)/5] -z-10" />
-      <div className="absolute top-1/4 right-1/4 w-32 h-32 bg-[var(--color-brand-red)/10] rounded-full blur-3xl -z-10" />
-      <div className="absolute bottom-1/4 left-1/4 w-24 h-24 bg-[var(--color-brand-red)/10] rounded-full blur-2xl -z-10" />
-    </motion.div>
+          <nav aria-label="Main" className="hidden md:block">
+            <ul className="flex items-center gap-3">
+              {NAV_ITEMS.map((item) => {
+                const active = isActive(item.href, pathname);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`block px-4 py-2 text-sm ${linkClass(active, onDark)}`}
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+            className={`md:hidden rounded-lg border-2 border-transparent p-1.5 transition-colors duration-300 ${
+              onDark
+                ? "text-white hover:bg-white/10"
+                : "text-brand-gray hover:border-brand-red/20 hover:bg-brand-red/10 hover:text-brand-red"
+            }`}
+          >
+            {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.nav
+            id="mobile-menu"
+            aria-label="Mobile"
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.25, ease: EASE }}
+            className="fixed inset-0 z-40 flex items-center justify-center bg-white px-8 md:hidden"
+          >
+            <ul className="w-full max-w-sm space-y-6 text-center">
+              {NAV_ITEMS.map((item, index) => {
+                const active = isActive(item.href, pathname);
+                return (
+                  <motion.li
+                    key={item.href}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.3,
+                      delay: 0.1 + index * 0.05,
+                      ease: EASE,
+                    }}
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={() => setIsMenuOpen(false)}
+                      aria-current={active ? "page" : undefined}
+                      className={`block px-6 py-4 text-lg ${linkClass(active)}`}
+                    >
+                      {item.name}
+                    </Link>
+                  </motion.li>
+                );
+              })}
+            </ul>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

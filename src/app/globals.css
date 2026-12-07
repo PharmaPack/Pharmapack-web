@@ -1,204 +1,63 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-/* ===============================
-   Custom Variant for Dark Mode
-   =============================== */
-@custom-variant dark (&:is(.dark *));
-
-/* ===============================
-   Theme Variables
-   =============================== */
 @theme inline {
-  /* Brand Colors */
-  --color-brand-red: #6e0d0f;
-  --color-brand-gray: #5f6062;
-  --color-brand-white: #fbfef9;
-  --color-brand-black: #000000;
+  /* Brand colors, sampled from the official logo (public/logos/pharmapack-logo.png).
+     The reds come from the logo's sphere, so the site uses its deeper tones
+     rather than the brighter wordmark red. */
+  --color-brand-red-light: #bc1e24; /* sphere highlight: start of gradients */
+  --color-brand-red: #8c1215; /* sphere body: the main accent */
+  --color-brand-red-dark: #5c0001; /* sphere shadow: hover / pressed */
+  --color-brand-gray: #58595b; /* "Pharmaceutical Industries" tagline */
+  --color-brand-black: #1e1f21; /* near-black in the same family as the gray */
 
-  /* Fonts */
-  --font-sans: var(--font-body);
-  /* Urbanist for body text */
-  --font-heading: var(--font-heading);
-  /* Merriweather for headings */
-  --font-mono: var(--font-geist-mono);
+  /* Neutral scale built around the logo gray (600). Replaces Tailwind's default
+     blue-tinted gray so every gray on the site matches the logo. */
+  --color-gray-50: #f7f7f8;
+  --color-gray-100: #efeff0;
+  --color-gray-200: #e2e2e4;
+  --color-gray-300: #cdcdd0;
+  --color-gray-400: #a3a4a7;
+  --color-gray-500: #7c7d80;
+  --color-gray-600: #58595b;
+  --color-gray-700: #444547;
+  --color-gray-800: #2f3032;
+  --color-gray-900: #1e1f21;
+  --color-gray-950: #121314;
 
-  /* Color System */
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Fonts are loaded with next/font in layout.js. */
+  --font-sans: var(--font-urbanist);
+  --font-heading: var(--font-merriweather);
 
-  /* Sidebar */
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-
-  /* Chart Colors */
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-
-  /* Utilities */
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-
-  /* Border Radius */
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
 }
 
-/* ===============================
-   Backgrounds
-   =============================== */
-html {
-  background: white;
-}
-
-body {
-  background: white;
-  color: var(--color-foreground);
-  font-family: var(--font-sans, sans-serif);
-  margin: 0;
-  padding: 0;
-}
-
-/* ===============================
-   Root Theme Colors
-   =============================== */
-:root {
-  --radius: 0.625rem;
-
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-
-  --destructive: oklch(0.577 0.245 27.325);
-
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-
-  --ring: oklch(0.708 0 0);
-
-  /* Charts */
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-
-  /* Sidebar */
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-/* ===============================
-   Dark Mode Variables
-   =============================== */
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-
-  --destructive: oklch(0.704 0.191 22.216);
-
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-
-  --ring: oklch(0.556 0 0);
-
-  /* Dark Chart Colors */
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-
-  /* Sidebar */
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
-/* ===============================
-   Base Layer
-   =============================== */
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  html {
+    /* Keep anchor targets clear of the fixed header. */
+    scroll-padding-top: 7rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-white text-brand-black font-sans antialiased;
   }
 
-  /* Headings use Merriweather */
+  * {
+    @apply border-gray-200;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-red;
+  }
+
   h1,
   h2,
   h3,
@@ -206,15 +65,5 @@ body {
   h5,
   h6 {
     font-family: var(--font-heading);
-  }
-
-  /* Paragraphs, spans, etc. use Urbanist */
-  p,
-  span,
-  a,
-  li,
-  input,
-  button {
-    font-family: var(--font-sans);
   }
 }

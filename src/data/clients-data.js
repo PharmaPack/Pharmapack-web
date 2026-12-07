@@ -8,7 +8,7 @@ export const clients = [
   {
     id: 2,
     name: "Pharma Chem",
-    logo: "clients/pharma-chem-logo.png",
+    logo: "pharma-chem-logo.png",
     website: "https://pharmachem.com",
   },
   {
@@ -83,15 +83,15 @@ export const clients = [
   },
 ];
 
-export const sectionContent = {
-  headerLabel: "Our Partners",
-  description:
-    "Trusted by over 100 leading brands across the Middle East, Africa, and beyond.",
-  ctaText: "Ready to join our growing network of successful partnerships?",
-  placeholder: {
-    title: "Building Partnerships",
-    button: "Contact Us",
-    description:
-      "We're proud to have worked with industry-leading partners. Check back soon to see our client showcase.",
-  },
+export const clientsContent = {
+  label: "Our Partners",
+  title: "Trusted by",
+  highlight: "Industry Leaders",
+  subtitle:
+    "More than 100 brands across the Middle East, Africa and beyond manufacture with Pharmapack.",
+  ctaTitle: "Ready to launch your next product?",
+  ctaText:
+    "Tell us about your product, target market and volumes, and our team will get back to you.",
+  ctaPrimary: "Start Your Project",
+  ctaSecondary: "View Products",
 };

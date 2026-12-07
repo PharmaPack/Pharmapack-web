@@ -1,133 +1,97 @@
 "use client";
 
-import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import PrimaryButton, { CtaArrow } from "@/app/components/PrimaryButton";
 import { heroContent } from "@/data/hero-data";
-
-// Animation variants
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      duration: 0.8,
-      staggerChildren: 0.3,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: {
-    opacity: 0,
-    y: 30,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: "easeOut",
-    },
-  },
-};
-
-const buttonVariants = {
-  hidden: {
-    opacity: 0,
-    y: 20,
-    scale: 0.95,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.6,
-      ease: "easeOut",
-      delay: 0.4,
-    },
-  },
-  hover: {
-    scale: 1.02,
-    transition: {
-      duration: 0.2,
-      ease: "easeInOut",
-    },
-  },
-  tap: {
-    scale: 0.98,
-  },
-};
+import { fadeUp, stagger } from "@/lib/motion";
 
 export default function HeroBanner() {
-  const handleCtaClick = () => {
-    const section = document.getElementById("production-lines");
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-brand-black">
-      {/* Background Video */}
-      <div className="absolute inset-0 w-full h-full">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="/pharma-video.mp4" type="video/mp4" />
-        </video>
+    // At least one screen tall. On short screens it grows instead of letting
+    // the text slide under the transparent header (pt-28 keeps it clear).
+    <section className="relative flex min-h-dvh flex-col justify-end overflow-hidden bg-brand-black px-6 pb-8 pt-28 sm:px-10 lg:px-12 lg:pb-12">
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover"
+      >
+        <source src="/pharma-video.mp4" type="video/mp4" />
+      </video>
 
-        {/* Dark overlay for text readability */}
-        <div className="absolute inset-0 bg-black/40"></div>
-      </div>
+      {/* Darkest at the bottom, where the text sits. On phones the text reaches
+          about 3/4 up the screen, where the overlay is still 40% black. */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/50 to-black/30" />
 
-      {/* Content Container */}
       <motion.div
-        className="absolute bottom-8 left-6 sm:bottom-4 sm:left-10 lg:bottom-6 lg:left-12 z-20 max-w-4xl"
-        variants={containerVariants}
+        variants={stagger}
         initial="hidden"
         animate="visible"
+        className="relative max-w-4xl"
       >
-        {/* Headline */}
         <motion.h1
-          className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-light mb-6 tracking-tight leading-tight text-left text-brand-white"
-          variants={itemVariants}
-          dangerouslySetInnerHTML={{
-            __html: `${heroContent.headline}<br />${heroContent.headlineHighlight}`,
-          }}
-        />
+          variants={fadeUp}
+          className="mb-6 text-balance text-4xl font-light leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl"
+        >
+          <span className="block">{heroContent.headline}</span>
+          {heroContent.headlineHighlight}
+        </motion.h1>
 
-        {/* Subheadline */}
         <motion.p
-          className="text-lg sm:text-xl lg:text-2xl mb-12 max-w-2xl leading-relaxed font-light text-left text-gray-300"
-          variants={itemVariants}
+          variants={fadeUp}
+          className="mb-8 max-w-2xl text-lg font-light leading-relaxed text-gray-300 sm:mb-12 sm:text-xl lg:text-2xl"
         >
           {heroContent.subheadline}
         </motion.p>
 
-        {/* CTA Button */}
-        <motion.div variants={buttonVariants}>
-          <motion.button
-            className="group relative bg-brand-black text-brand-white px-8 py-4 rounded-lg overflow-hidden cursor-pointer"
-            variants={buttonVariants}
-            whileHover="hover"
-            whileTap="tap"
-            aria-label={heroContent.ctaText}
-            onClick={handleCtaClick}
+        <motion.div
+          variants={fadeUp}
+          className="flex flex-col gap-4 sm:flex-row"
+        >
+          <PrimaryButton href="/contact">
+            {heroContent.ctaPrimary}
+            <CtaArrow />
+          </PrimaryButton>
+          <Link
+            href="/products"
+            className="group inline-flex items-center justify-center gap-3 rounded-lg border border-white px-8 py-4 text-lg font-medium text-white transition duration-300 hover:bg-white/10 motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.98]"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-brand-black to-brand-red transition-opacity duration-300 group-hover:opacity-90"></div>
-            <div className="relative flex items-center justify-center space-x-3">
-              <span className="text-lg font-medium">{heroContent.ctaText}</span>
-              <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </div>
-          </motion.button>
+            {heroContent.ctaSecondary}
+            <CtaArrow />
+          </Link>
+        </motion.div>
+
+        <motion.div variants={fadeUp} className="mt-6 sm:mt-8">
+          <Link
+            href="/about#certificates"
+            className="inline-flex items-start gap-3 text-xs font-medium uppercase tracking-[0.2em] text-white/80 transition-colors duration-300 hover:text-white"
+          >
+            <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0" />
+            {/* Dividers show from sm up. On phones the list wraps with plain
+                gaps, so no line starts with a divider. */}
+            <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              {heroContent.certifications.map((cert, index) => (
+                <span
+                  key={cert}
+                  className="flex items-center gap-4 whitespace-nowrap"
+                >
+                  {index > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="hidden h-3 w-px bg-white/30 sm:block"
+                    />
+                  )}
+                  {cert}
+                </span>
+              ))}
+            </span>
+          </Link>
         </motion.div>
       </motion.div>
-    </div>
+    </section>
   );
 }

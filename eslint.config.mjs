@@ -10,6 +10,8 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  // ESLint only matches .js files by default; include the .jsx components too.
+  { files: ["**/*.{js,jsx,mjs}"] },
   ...compat.extends("next/core-web-vitals"),
   {
     ignores: [

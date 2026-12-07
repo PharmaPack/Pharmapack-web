@@ -1,18 +1,19 @@
 export const servicesContent = {
-  headerLabel: "Comprehensive Services",
-  headline: "Manufacturing Excellence",
-  headlineHighlight: "Excellence",
-  subheadline:
-    "From concept to market, we provide end-to-end pharmaceutical manufacturing solutions. Our integrated approach ensures quality, compliance, and innovation at every stage of your product journey.",
+  label: "From R&D to Export",
+  title: "Our",
+  highlight: "Services",
+  subtitle:
+    "One partner for every stage: we develop and test your formula, prepare the registration documents, manufacture on GMP-certified lines, package it under your brand and ship it to your market.",
   portfolioTitle: "Service Portfolio",
-  portfolioSubtitle: "Integrated manufacturing solutions",
+  portfolioSubtitle: "Select a step to see what is included",
+  capabilitiesTitle: "What Is Included",
   services: [
     {
       id: 1,
       title: "Research & Development",
       shortTitle: "R&D",
       description:
-        "Understanding client needs & market trends, creating unique formulations tailored to the brand's vision, and conducting comprehensive stability & safety testing.",
+        "We review your brief and target market, develop a formulation built around your brand, and run stability and safety testing before anything goes into production.",
       image: "/R-and-D.jpg",
       features: [
         "Client Needs Analysis",
@@ -20,97 +21,90 @@ export const servicesContent = {
         "Custom Formulations",
         "Stability & Safety Testing",
       ],
-      link: "/services/research-development",
     },
     {
       id: 2,
       title: "Formulation",
       shortTitle: "Formulation",
       description:
-        "Developing the right product base with active ingredients, ensuring efficacy, safety, and compliance with international standards.",
+        "We choose the product base and active ingredients, then refine the formula to meet efficacy, safety and international compliance requirements.",
       image: "/formulation.jpg",
       features: [
-        "Active Ingredients",
+        "Active Ingredient Selection",
         "Product Base Development",
         "Efficacy Testing",
         "International Compliance",
       ],
-      link: "/services/formulation",
     },
     {
       id: 3,
       title: "Product Registration",
       shortTitle: "Product Registration",
       description:
-        "Preparing all required documentation, supporting clients in registering products with relevant authorities, and ensuring smooth regulatory approval for market launch.",
+        "We prepare the required product documentation and support you through each stage of registration with the relevant authorities, up to market launch.",
       image: "/Product-Registration.jpg",
       features: [
-        "Documentation Prepared",
-        "Client Support",
+        "Documentation Preparation",
+        "Registration Support",
         "Regulatory Approval",
         "Market Launch",
       ],
-      link: "/services/product-registration",
     },
     {
       id: 4,
       title: "Production & Manufacturing",
       shortTitle: "Manufacturing",
       description:
-        "Using advanced machinery across multiple production lines, maintaining strict quality assurance and GMP compliance with scalable solutions from small batches to mass production.",
+        "We produce on nine GMP-compliant lines across two facilities, under strict quality assurance, with batch sizes that scale from small runs to mass production.",
       image: "/manfactuor.jpg",
       features: [
-        "Advanced Machinery",
-        "GMP Compliance",
+        "9 GMP-Compliant Lines",
+        "Two Facilities",
         "Quality Assurance",
-        "Scalable Solutions",
+        "High-Volume Capacity",
       ],
-      link: "/services/production-manufacturing",
     },
     {
       id: 5,
       title: "Packaging Solutions",
       shortTitle: "Packaging",
       description:
-        "Custom packaging design that reflects your brand identity with a wide range of options including sachets, bottles, jars, wipes packs, patches, and masks, ensuring durability, safety, and consumer appeal.",
+        "We design packaging around your brand identity, in sachets, bottles, jars, wipes packs or patch and mask packs, chosen to protect the product and stand out on the shelf.",
       image: "/packaging.jpg",
       features: [
         "Custom Design",
         "Brand Identity",
-        "Multiple Options",
-        "Consumer Appeal",
+        "Sachets, Bottles & Jars",
+        "Wipes, Patch & Mask Packs",
       ],
-      link: "/services/packaging-solutions",
     },
     {
       id: 6,
       title: "Private Label & Branding",
       shortTitle: "Private Label",
       description:
-        "Helping you build and launch your own brand successfully with guidance on compliance, certifications, market entry, and long-term partnership to scale and grow your product portfolio.",
+        "We help you launch products under your own brand without building a factory, with guidance on compliance, certifications and market entry, and support as your range grows.",
       image: "/branding.jpg",
       features: [
         "Brand Launch",
         "Compliance Guidance",
         "Market Entry",
-        "Long-term Partnership",
+        "Long-Term Partnership",
       ],
-      link: "/services/private-label-branding",
     },
     {
       id: 7,
       title: "Exporting & Logistics",
       shortTitle: "Export",
       description:
-        "Complete support for domestic and international shipping, handling customs documentation and regulatory requirements, and ensuring secure, on-time delivery through trusted logistics partners worldwide.",
+        "We arrange domestic and international shipping, prepare customs and regulatory documents, and work with logistics partners to deliver to more than 10 countries.",
       image: "/logistics.jpg",
       features: [
         "Domestic & International Shipping",
         "Customs Documentation",
         "Regulatory Compliance",
-        "On-Time & Secure Delivery",
+        "10+ Countries Served",
       ],
-      link: "/services/exporting-logistics",
     },
   ],
 };

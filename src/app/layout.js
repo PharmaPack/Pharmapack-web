@@ -2,38 +2,47 @@ import "./globals.css";
 import { Merriweather, Urbanist } from "next/font/google";
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
+import MotionProvider from "./components/MotionProvider";
+import { COMPANY_NAME, SITE_URL, siteOpenGraph } from "@/data/company";
 
-// Load Merriweather for Headings
-const headingFont = Merriweather({
+// Both are variable fonts, so every weight the design uses is available.
+const merriweather = Merriweather({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-heading",
-  display: "swap",
+  variable: "--font-merriweather",
 });
-
-// Load Urbanist for Body
-const bodyFont = Urbanist({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-body",
-  display: "swap",
-});
+const urbanist = Urbanist({ subsets: ["latin"], variable: "--font-urbanist" });
 
 export const metadata = {
-  title: "Pharmapack",
-  description: "Innovative pharmaceutical solutions",
-  icons: {
-    icon: "/favicon.png",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${COMPANY_NAME} | Toll Manufacturing & Private Label in Egypt`,
+    template: "%s | Pharmapack",
   },
+  description:
+    "Toll manufacturing and private label partner for pharmaceutical, cosmeceutical and healthcare products, based in 6th of October City, Egypt, since 2003.",
+  openGraph: siteOpenGraph,
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`}>
-      <body className="bg-background text-foreground">
-        <Header />
-        {children}
-        <Footer />
+    <html
+      lang="en"
+      className={`${merriweather.variable} ${urbanist.variable}`}
+      data-scroll-behavior="smooth"
+    >
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-brand-red"
+        >
+          Skip to content
+        </a>
+        <MotionProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

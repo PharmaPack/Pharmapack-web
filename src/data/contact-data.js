@@ -1,22 +1,21 @@
-// contact-data.js
 export const contactData = {
   contactInfo: {
-    email: "info@pharmpackegypt.com",
+    email: "info@pharmapackegypt.com",
     phone: "+201200074227",
   },
   address: {
     fullAddress:
-      "Piece 184 A - First Industrial zone - 6th October City - Egypt ",
+      "Piece 184 A - First Industrial Zone - 6th October City - Egypt",
     formatted: [
       "Piece 184 A",
-      "First Industrial zone",
+      "First Industrial Zone",
       "6th October City",
       "Egypt",
     ],
   },
   officeHours: [
     { day: "Sunday - Thursday", hours: "08:00 AM - 05:00 PM" },
-    { day: "Saturday - Sunday", hours: "Closed" },
+    { day: "Friday - Saturday", hours: "Closed" },
   ],
   map: {
     embedUrl:
